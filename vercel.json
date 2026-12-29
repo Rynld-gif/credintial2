@@ -1,0 +1,83 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "outputDirectory": "public",
+  "routes": [
+    {
+      "src": "/send-request",
+      "dest": "https://YOUR-PROJECT-REF.supabase.co/rest/v1/rpc/submit_request",
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "apikey"
+          },
+          "args": "YOUR-PUBLISHABLE-KEY"
+        },
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "accept"
+          },
+          "args": "text/html"
+        },
+        {
+          "type": "response.headers",
+          "op": "set",
+          "target": {
+            "key": "content-type"
+          },
+          "args": "text/html; charset=utf-8"
+        },
+        {
+          "type": "response.headers",
+          "op": "set",
+          "target": {
+            "key": "cache-control"
+          },
+          "args": "no-store"
+        }
+      ]
+    },
+    {
+      "src": "/check-status",
+      "dest": "https://YOUR-PROJECT-REF.supabase.co/rest/v1/rpc/track_request",
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "apikey"
+          },
+          "args": "YOUR-PUBLISHABLE-KEY"
+        },
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "accept"
+          },
+          "args": "text/html"
+        },
+        {
+          "type": "response.headers",
+          "op": "set",
+          "target": {
+            "key": "content-type"
+          },
+          "args": "text/html; charset=utf-8"
+        },
+        {
+          "type": "response.headers",
+          "op": "set",
+          "target": {
+            "key": "cache-control"
+          },
+          "args": "no-store"
+        }
+      ]
+    }
+  ]
+}
